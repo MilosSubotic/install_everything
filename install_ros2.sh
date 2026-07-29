@@ -54,7 +54,7 @@ echo "ROS_DISTRO=$ROS_DISTRO"
 
 locale  # check for UTF-8
 
-sudo -E apt update && sudo -E apt install locales
+sudo -E apt update && sudo -E apt -y install locales
 sudo locale-gen en_US en_US.UTF-8
 sudo update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
 #export LANG=en_US.UTF-8
