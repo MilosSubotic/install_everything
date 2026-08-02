@@ -45,7 +45,14 @@ mkdir -p ~/.local/opt/
 ###############################################################################
 
 # No splash screen.
-sudo sed -i 's/^GRUB_CMDLINE_LINUX_DEFAULT.*/#&\nGRUB_CMDLINE_LINUX_DEFAULT=""/' /etc/default/grub
+sudo cp /etc/default/grub /etc/default/grub.bak
+sudo sed -Ei '/^GRUB_CMDLINE_LINUX_DEFAULT=/{
+    s/\<quiet\>//g
+    s/\<splash\>//g
+    s/  +/ /g
+    s/=" /="/
+    s/ "/"/
+}' /etc/default/grub
 sudo update-grub2
 
 ###############################################################################
