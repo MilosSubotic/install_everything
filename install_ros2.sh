@@ -122,6 +122,17 @@ else
 fi
 
 
+# For topic_based_ros2_control for IsaacSim
+sudo -E apt -y install \
+    ros-${ROS_DISTRO}-diff-drive-controller \
+    ros-${ROS_DISTRO}-picknik-ament-copyright \
+    ros-${ROS_DISTRO}-ros2-control-test-assets \
+    ros-${ROS_DISTRO}-ros-testing
+
+
+sudo -E apt -y install ros-${ROS_DISTRO}-ros2-control
+
+
 #sudo -E pip3 --break-system-packages install transforms3d
 
 # If have problem with setuptools:
