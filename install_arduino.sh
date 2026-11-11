@@ -47,11 +47,11 @@ set_preference serial.debug_rate 115200
 # Install Arduino Due
 arduino --install-boards arduino:sam
 
-# Install WAVGAT Uno.
-# URL: https://github.com/paraplin/wavgat-board
-URL="https://raw.githubusercontent.com/paraplin/wavgat-board/master/package_paraplin_wavgat_index.json"
-set_preference boardsmanager.additional.urls "$URL"
-arduino --pref "boardsmanager.additional.urls=$URL" --install-boards wavgat:avr
+## Install WAVGAT Uno.
+## URL: https://github.com/paraplin/wavgat-board
+#URL="https://raw.githubusercontent.com/paraplin/wavgat-board/master/package_paraplin_wavgat_index.json"
+#set_preference boardsmanager.additional.urls "$URL"
+#arduino --pref "boardsmanager.additional.urls=$URL" --install-boards wavgat:avr
 
 mkdir -p ~/.local/bin
 wget https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh
