@@ -26,10 +26,10 @@ function set_preference() {
     SETTING_NAME="$1"
     SET_TO_VALUE="$2"
     F="$HOME/.arduino15/preferences.txt"
-    SETTING_NAME="${SETTING_NAME//./\.}"
-    SET_TO_VALUE="${SET_TO_VALUE////\\/}"
     if grep -q "$SETTING_NAME=" "$F"
     then
+        SETTING_NAME="${SETTING_NAME//./\.}"
+        SET_TO_VALUE="${SET_TO_VALUE////\\/}"
         sed -i "s/^$SETTING_NAME=.*/$SETTING_NAME=$SET_TO_VALUE/g" "$F"
     else
         echo "$SETTING_NAME=$SET_TO_VALUE" >> "$F"
