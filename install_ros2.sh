@@ -121,6 +121,11 @@ else
         
 fi
 
+sudo -E apt -y install \
+    ros-$ROS_DISTRO-ros2-control \
+    ros-$ROS_DISTRO-ros2-controllers \
+    ros-$ROS_DISTRO-controller-manager \
+    ros-$ROS_DISTRO-ros-testing
 
 #sudo -E pip3 --break-system-packages install transforms3d
 
@@ -135,3 +140,8 @@ echo '#!/bin/bash' > log_for_node
 echo 'cat `ls -tw1 $HOME/.ros/log/$1* | head -n1`' >> log_for_node
 chmod 755 log_for_node
 sudo mv log_for_node /opt/ros/$ROS_DISTRO/bin/
+
+
+sudo -E rosdep init
+rosdep update
+#rosdep install --from-paths src -y --ignore-src
