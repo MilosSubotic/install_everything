@@ -110,12 +110,7 @@ rm google-chrome-stable_current_amd64.deb
 ###############################################################################
 # Beyond Compare.
 
-wget https://www.scootersoftware.com/DEB-GPG-KEY-scootersoftware.asc
-sudo mv DEB-GPG-KEY-scootersoftware.asc /etc/apt/trusted.gpg.d/
-wget https://www.scootersoftware.com/scootersoftware.list
-sudo mv scootersoftware.list /etc/apt/sources.list.d/
-sudo apt update
-sudo apt -y install bcompare
+./install_bcompare.sh
 
 ###############################################################################
 
